@@ -34,6 +34,7 @@ var postgres = builder.Configuration.GetConnectionString("Postgres")
     ?? throw new InvalidOperationException("Missing 'Postgres' configuration section.");
 builder.Services.AddDbContext<PostTxHubDbContext>(options => options.UseNpgsql(postgres)); 
 builder.Services.AddHostedService<TransactionConsumer>();
+builder.Services.AddHostedService<OutboxRelay>();
 
 await builder.Build().RunAsync(); 
 

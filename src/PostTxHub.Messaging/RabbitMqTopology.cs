@@ -16,8 +16,6 @@ public static class RabbitMqTopology
     public static readonly string[] RetryQueues = [Retry1sQueue, Retry5sQueue, Retry30sQueue];
    
     
-
-    
     public static async Task DeclareAsync(IChannel channel)
     {
         //Exchanges
@@ -60,8 +58,6 @@ public static class RabbitMqTopology
         await channel.QueueBindAsync(ReceivedQueue,Exchange,routingKey: "transaction.#");
         await channel.QueueBindAsync(ProcessedAuditQueue, ProcessedExchange, routingKey: "");
     }
-    
-    
 }
 
 
