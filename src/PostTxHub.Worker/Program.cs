@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using PostTxHub.Messaging;
 using PostTxHub.Worker;
 using PostTxHub.Worker.Persistence;
+using PostTxHub.Worker.Publishing;
 using RabbitMQ.Client;
 
 
@@ -35,6 +36,7 @@ var postgres = builder.Configuration.GetConnectionString("Postgres")
 builder.Services.AddDbContext<PostTxHubDbContext>(options => options.UseNpgsql(postgres)); 
 builder.Services.AddHostedService<TransactionConsumer>();
 builder.Services.AddHostedService<OutboxRelay>();
+builder.Services.AddSingleton<IOutboxMessagePublisher, RabbitMqOutboxMessagePublisher>();
 
 await builder.Build().RunAsync(); 
 

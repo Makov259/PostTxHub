@@ -1,9 +1,11 @@
-﻿namespace PostTxHub.Worker;
+﻿using PostTxHub.Worker.Publishing;
 
+namespace PostTxHub.Worker;
 using Microsoft.EntityFrameworkCore;
-using PostTxHub.Worker.Persistence;
+using Persistence;
 
-public sealed class OutboxRelay(IServiceScopeFactory scopeFactory, ILogger<OutboxRelay> logger) : BackgroundService
+public sealed class OutboxRelay(IServiceScopeFactory scopeFactory, ILogger<OutboxRelay> logger
+,IOutboxMessagePublisher publisher ) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -23,7 +25,16 @@ public sealed class OutboxRelay(IServiceScopeFactory scopeFactory, ILogger<Outbo
                     .ToListAsync(stoppingToken);
 
                 if (pending.Count > 0)
-                    logger.LogInformation("Outbox: {Count} waiting to be sent.", pending.Count);
+                {
+                    foreach (var row in pending)
+                    { 
+                      await publisher.PublishAsync(row,  stoppingToken);
+                      row.SentAt = DateTimeOffset.UtcNow;
+                      await db.SaveChangesAsync(stoppingToken);
+                      
+                    }
+                    logger.LogInformation("Outbox: {Count} were sent.", pending.Count);
+                }
             }
             catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
             {
