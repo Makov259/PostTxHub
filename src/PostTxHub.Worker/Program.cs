@@ -38,5 +38,13 @@ builder.Services.AddHostedService<TransactionConsumer>();
 builder.Services.AddHostedService<OutboxRelay>();
 builder.Services.AddSingleton<IOutboxMessagePublisher, RabbitMqOutboxMessagePublisher>();
 
-await builder.Build().RunAsync(); 
+var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<PostTxHubDbContext>();
+    await db.Database.MigrateAsync();
+}
+
+await app.RunAsync();
 
