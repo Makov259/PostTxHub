@@ -1,11 +1,8 @@
-﻿using PostTxHub.Worker.Publishing;
-
-namespace PostTxHub.Worker;
+﻿namespace PostTxHub.Worker;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
-
-public sealed class OutboxRelay(IServiceScopeFactory scopeFactory, ILogger<OutboxRelay> logger
-,IOutboxMessagePublisher publisher ) : BackgroundService
+using Publishing;
+public sealed class OutboxRelay(IServiceScopeFactory scopeFactory, ILogger<OutboxRelay> logger ,IOutboxMessagePublisher publisher ) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -42,5 +39,4 @@ public sealed class OutboxRelay(IServiceScopeFactory scopeFactory, ILogger<Outbo
             }
         }
     }
-
 }
