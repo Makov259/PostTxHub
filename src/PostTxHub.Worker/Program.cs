@@ -4,9 +4,6 @@ using PostTxHub.Worker;
 using PostTxHub.Worker.Persistence;
 using PostTxHub.Worker.Publishing;
 using RabbitMQ.Client;
-
-
-
 var builder = Host.CreateApplicationBuilder(args);
 
 var rabbitOptions = builder.Configuration
@@ -45,6 +42,5 @@ await using (var scope = app.Services.CreateAsyncScope())
     var db = scope.ServiceProvider.GetRequiredService<PostTxHubDbContext>();
     await db.Database.MigrateAsync();
 }
-
 await app.RunAsync();
 

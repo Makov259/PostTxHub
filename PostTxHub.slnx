@@ -5,4 +5,7 @@
     <Project Path="src/PostTxHub.Messaging/PostTxHub.Messaging.csproj" />
     <Project Path="src/PostTxHub.Worker/PostTxHub.Worker.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PostTxHub.UnitTests/PostTxHub.UnitTests.csproj" />
+  </Folder>
 </Solution>
