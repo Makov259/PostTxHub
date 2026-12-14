@@ -65,7 +65,7 @@ public class CreateTransactionRequestTests
     [Fact]
     public void Empty_external_id_is_rejected()
     {
-        var request = ValidRequest() with {ExternalId = string.Empty};
+        var request = ValidRequest() with {ExternalId = string.Empty}; 
         Assert.False(IsValid(request));
     }
     [Fact]
